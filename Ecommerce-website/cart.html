@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - ShopZone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#f8fafc",
+                100: "#f1f5f9",
+                200: "#e2e8f0",
+                300: "#cbd5e1",
+                400: "#94a3b8",
+                500: "#64748b",
+                600: "#475569",
+                700: "#334155",
+                800: "#1e293b",
+                900: "#0f172a",
+              },
+              secondary: {
+                50: "#fafaf9",
+                100: "#f5f5f4",
+                200: "#e7e5e4",
+                300: "#d6d3d1",
+                400: "#a8a29e",
+                500: "#78716c",
+                600: "#57534e",
+                700: "#44403c",
+                800: "#292524",
+                900: "#1c1917",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-primary-800 text-white sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-3">
+          <div class="flex items-center space-x-8">
+            <a href="index.html" class="text-2xl font-bold">ShopZone</a>
+            <nav class="hidden md:flex space-x-6">
+              <a href="index.html" class="hover:text-gray-300 transition"
+                >Home</a
+              >
+              <a href="products.html" class="hover:text-gray-300 transition"
+                >Products</a
+              >
+            </nav>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div class="relative">
+              <a
+                href="cart.html"
+                class="flex items-center space-x-2 text-gray-300"
+              >
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span class="hidden md:block">Cart</span>
+                <span
+                  id="cart-count"
+                  class="bg-red-500 text-white text-xs rounded-full px-2 py-1 absolute -top-2 -right-2"
+                  >0</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-3xl font-bold mb-8">Shopping Cart</h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Cart Items -->
+        <div class="lg:col-span-2">
+          <div id="cart-items" class="space-y-4">
+            <!-- Cart items will be loaded here -->
+          </div>
+
+          <div
+            id="empty-cart"
+            class="hidden bg-white rounded-lg shadow-md p-8 text-center"
+          >
+            <i class="fas fa-shopping-cart text-4xl text-gray-400 mb-4"></i>
+            <h2 class="text-xl font-semibold mb-2">Your cart is empty</h2>
+            <p class="text-gray-600 mb-6">
+              Start adding some products to your cart
+            </p>
+            <a
+              href="products.html"
+              class="bg-gray-700 hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold transition inline-block"
+            >
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="lg:col-span-1">
+          <div
+            id="cart-summary"
+            class="bg-white rounded-lg shadow-md p-6 sticky top-24"
+          >
+            <h3 class="text-xl font-semibold mb-4">Order Summary</h3>
+
+            <div class="space-y-2 mb-4">
+              <div class="flex justify-between">
+                <span>Subtotal (<span id="total-items">0</span> items)</span>
+                <span id="subtotal">$0.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Shipping</span>
+                <span id="shipping">$0.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Tax</span>
+                <span id="tax">$0.00</span>
+              </div>
+              <hr class="my-2" />
+              <div class="flex justify-between text-lg font-semibold">
+                <span>Total</span>
+                <span id="total">$0.00</span>
+              </div>
+            </div>
+
+            <button
+              id="checkout-btn"
+              class="w-full bg-gray-700 hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold transition mb-3 disabled:bg-gray-300 disabled:cursor-not-allowed"
+            >
+              Proceed to Checkout
+            </button>
+
+            <a
+              href="products.html"
+              class="w-full bg-white hover:bg-gray-50 text-primary-800 border border-primary-800 px-6 py-3 rounded-lg font-semibold transition text-center block"
+            >
+              Continue Shopping
+            </a>
+
+            <!-- Promo Code -->
+            <div class="mt-6 pt-6 border-t">
+              <h4 class="font-medium mb-2">Have a promo code?</h4>
+              <div class="flex space-x-2">
+                <input
+                  type="text"
+                  id="promo-code"
+                  placeholder="Enter code"
+                  class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+                <button
+                  id="apply-promo"
+                  class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md transition"
+                >
+                  Apply
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Success Modal -->
+    <div
+      id="checkout-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4"
+    >
+      <div class="bg-white rounded-lg max-w-md w-full p-6 text-center">
+        <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+        <h2 class="text-2xl font-bold mb-2">Order Placed Successfully!</h2>
+        <p class="text-gray-600 mb-6">
+          Thank you for your purchase. You will receive a confirmation email
+          shortly.
+        </p>
+        <button
+          id="close-checkout-modal"
+          class="bg-gray-700 hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold transition"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Cart page JavaScript functionality
+      class CartPage {
+        constructor() {
+          this.cart = [];
+          this.promoCode = "";
+          this.discount = 0;
+          this.init();
+        }
+
+        init() {
+          this.loadCart();
+          this.renderCart();
+          this.setupEventListeners();
+          this.updateCartCount();
+        }
+
+        loadCart() {
+          this.cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        }
+
+        saveCart() {
+          localStorage.setItem("cart", JSON.stringify(this.cart));
+          this.updateCartCount();
+        }
+
+        updateCartCount() {
+          const count = this.cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+          );
+          document.getElementById("cart-count").textContent = count;
+        }
+
+        setupEventListeners() {
+          document
+            .getElementById("apply-promo")
+            .addEventListener("click", () => {
+              this.applyPromoCode();
+            });
+
+          document
+            .getElementById("promo-code")
+            .addEventListener("keypress", (e) => {
+              if (e.key === "Enter") {
+                this.applyPromoCode();
+              }
+            });
+
+          document
+            .getElementById("checkout-btn")
+            .addEventListener("click", () => {
+              this.checkout();
+            });
+
+          document
+            .getElementById("close-checkout-modal")
+            .addEventListener("click", () => {
+              this.closeCheckoutModal();
+            });
+
+          document
+            .getElementById("checkout-modal")
+            .addEventListener("click", (e) => {
+              if (e.target.id === "checkout-modal") {
+                this.closeCheckoutModal();
+              }
+            });
+        }
+
+        renderCart() {
+          const cartItemsContainer = document.getElementById("cart-items");
+          const emptyCart = document.getElementById("empty-cart");
+          const cartSummary = document.getElementById("cart-summary");
+
+          if (this.cart.length === 0) {
+            cartItemsContainer.innerHTML = "";
+            emptyCart.classList.remove("hidden");
+            cartSummary.style.display = "none";
+            return;
+          }
+
+          emptyCart.classList.add("hidden");
+          cartSummary.style.display = "block";
+
+          cartItemsContainer.innerHTML = this.cart
+            .map(
+              (item) => `
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-6">
+                        <div class="w-32 h-32 flex-shrink-0">
+                            <img src="${item.image}" alt="${
+                item.title
+              }" class="w-full h-full object-contain rounded-lg">
+                        </div>
+                        
+                        <div class="flex-1 text-center md:text-left">
+                            <h3 class="text-lg font-semibold mb-2">${
+                              item.title
+                            }</h3>
+                            <p class="text-2xl font-bold text-gray-800 mb-2">$${
+                              item.price
+                            }</p>
+                            <p class="text-gray-600">In Stock</p>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center border border-gray-300 rounded-md">
+                                <button onclick="cartPage.updateQuantity(${
+                                  item.id
+                                }, ${
+                item.quantity - 1
+              })" class="px-3 py-2 hover:bg-gray-100 transition ${
+                item.quantity <= 1 ? "opacity-50 cursor-not-allowed" : ""
+              }">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="px-4 py-2 border-l border-r border-gray-300">${
+                                  item.quantity
+                                }</span>
+                                <button onclick="cartPage.updateQuantity(${
+                                  item.id
+                                }, ${
+                item.quantity + 1
+              })" class="px-3 py-2 hover:bg-gray-100 transition">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            
+                            <button onclick="cartPage.removeFromCart(${
+                              item.id
+                            })" class="text-red-500 hover:text-red-700 transition">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="text-center md:text-right">
+                            <p class="text-lg font-semibold">$${(
+                              item.price * item.quantity
+                            ).toFixed(2)}</p>
+                        </div>
+                    </div>
+                `
+            )
+            .join("");
+
+          this.updateSummary();
+        }
+
+        updateQuantity(productId, newQuantity) {
+          if (newQuantity < 1) return;
+
+          const item = this.cart.find((item) => item.id === productId);
+          if (item) {
+            item.quantity = newQuantity;
+            this.saveCart();
+            this.renderCart();
+          }
+        }
+
+        removeFromCart(productId) {
+          this.cart = this.cart.filter((item) => item.id !== productId);
+          this.saveCart();
+          this.renderCart();
+          this.showToast("Item removed from cart");
+        }
+
+        updateSummary() {
+          const subtotal = this.cart.reduce(
+            (total, item) => total + item.price * item.quantity,
+            0
+          );
+          const itemCount = this.cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+          );
+          const shipping = subtotal > 50 ? 0 : 9.99;
+          const tax = subtotal * 0.08;
+          const discountAmount = subtotal * (this.discount / 100);
+          const total = subtotal + shipping + tax - discountAmount;
+
+          document.getElementById("total-items").textContent = itemCount;
+          document.getElementById(
+            "subtotal"
+          ).textContent = `$${subtotal.toFixed(2)}`;
+          document.getElementById("shipping").textContent =
+            shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`;
+          document.getElementById("tax").textContent = `$${tax.toFixed(2)}`;
+          document.getElementById("total").textContent = `$${total.toFixed(2)}`;
+
+          // Enable/disable checkout button
+          const checkoutBtn = document.getElementById("checkout-btn");
+          checkoutBtn.disabled = this.cart.length === 0;
+        }
+
+        applyPromoCode() {
+          const promoInput = document.getElementById("promo-code");
+          const code = promoInput.value.trim().toUpperCase();
+
+          // Sample promo codes
+          const promoCodes = {
+            SAVE10: 10,
+            SAVE20: 20,
+            WELCOME: 15,
+          };
+
+          if (promoCodes[code]) {
+            this.discount = promoCodes[code];
+            this.promoCode = code;
+            this.showToast(`Promo code applied! ${this.discount}% discount`);
+            promoInput.value = "";
+            this.updateSummary();
+          } else {
+            this.showToast("Invalid promo code", "error");
+          }
+        }
+
+        checkout() {
+          if (this.cart.length === 0) return;
+
+          // Simulate checkout process
+          document.getElementById("checkout-modal").classList.remove("hidden");
+          document.getElementById("checkout-modal").classList.add("flex");
+
+          // Clear cart after successful checkout
+          setTimeout(() => {
+            this.cart = [];
+            this.saveCart();
+            this.discount = 0;
+            this.promoCode = "";
+          }, 1000);
+        }
+
+        closeCheckoutModal() {
+          document.getElementById("checkout-modal").classList.add("hidden");
+          document.getElementById("checkout-modal").classList.remove("flex");
+          this.renderCart();
+        }
+
+        showToast(message, type = "success") {
+          const toast = document.createElement("div");
+          const bgColor = type === "success" ? "bg-green-500" : "bg-red-500";
+          toast.className = `fixed bottom-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-y-full transition-transform duration-300`;
+          toast.textContent = message;
+          document.body.appendChild(toast);
+
+          setTimeout(() => {
+            toast.classList.remove("translate-y-full");
+          }, 100);
+
+          setTimeout(() => {
+            toast.classList.add("translate-y-full");
+            setTimeout(() => {
+              document.body.removeChild(toast);
+            }, 300);
+          }, 3000);
+        }
+      }
+
+      // Initialize cart page
+      let cartPage;
+      document.addEventListener("DOMContentLoaded", () => {
+        cartPage = new CartPage();
+      });
+    </script>
+  </body>
+</html>

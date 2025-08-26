@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopZone - Your Online Shopping Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#f8fafc",
+                100: "#f1f5f9",
+                200: "#e2e8f0",
+                300: "#cbd5e1",
+                400: "#94a3b8",
+                500: "#64748b",
+                600: "#475569",
+                700: "#334155",
+                800: "#1e293b",
+                900: "#0f172a",
+              },
+              secondary: {
+                50: "#fafaf9",
+                100: "#f5f5f4",
+                200: "#e7e5e4",
+                300: "#d6d3d1",
+                400: "#a8a29e",
+                500: "#78716c",
+                600: "#57534e",
+                700: "#44403c",
+                800: "#292524",
+                900: "#1c1917",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-primary-800 text-white sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-3">
+          <div class="flex items-center space-x-8">
+            <a href="index.html" class="text-2xl font-bold">ShopZone</a>
+            <nav class="hidden md:flex space-x-6">
+              <a href="index.html" class="hover:text-gray-300 transition"
+                >Home</a
+              >
+              <a href="products.html" class="hover:text-gray-300 transition"
+                >Products</a
+              >
+            </nav>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div class="hidden md:block">
+              <div class="relative">
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  class="bg-white text-black px-4 py-2 pr-10 rounded-md w-64 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+                <i
+                  class="fas fa-search absolute right-3 top-3 text-gray-400"
+                ></i>
+              </div>
+            </div>
+            <div class="relative">
+              <a
+                href="cart.html"
+                class="flex items-center space-x-2 hover:text-gray-300 transition"
+              >
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span class="hidden md:block">Cart</span>
+                <span
+                  id="cart-count"
+                  class="bg-red-500 text-white text-xs rounded-full px-2 py-1 absolute -top-2 -right-2"
+                  >0</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="bg-gradient-to-r from-primary-600 to-primary-800 text-white py-20"
+    >
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-5xl font-bold mb-4">Welcome to ShopZone</h1>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          Discover amazing products at unbeatable prices. Shop with confidence
+          and enjoy fast, reliable delivery.
+        </p>
+        <a
+          href="products.html"
+          class="bg-gray-700 hover:bg-gray-800 text-white px-8 py-4 rounded-lg text-lg font-semibold transition duration-300 inline-block"
+        >
+          Start Shopping
+        </a>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Shop by Category</h2>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          id="categories-grid"
+        >
+          <!-- Categories will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Featured Products</h2>
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          id="featured-products"
+        >
+          <!-- Featured products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-800 text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold mb-4">About ShopZone</h3>
+            <p class="text-gray-300">
+              Your trusted online shopping destination with quality products and
+              excellent service.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white">About Us</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white">Contact</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white">FAQ</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Customer Service</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white"
+                  >Shipping Info</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white">Returns</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white">Support</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Connect With Us</h3>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-300 hover:text-white"
+                ><i class="fab fa-facebook text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-300 hover:text-white"
+                ><i class="fab fa-twitter text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-300 hover:text-white"
+                ><i class="fab fa-instagram text-xl"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-600 mt-8 pt-8 text-center">
+          <p>&copy; 2025 ShopZone. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Home page JavaScript functionality
+      class HomePage {
+        constructor() {
+          this.init();
+        }
+
+        init() {
+          this.updateCartCount();
+          this.loadCategories();
+          this.loadFeaturedProducts();
+        }
+
+        updateCartCount() {
+          const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+          const count = cart.reduce((total, item) => total + item.quantity, 0);
+          document.getElementById("cart-count").textContent = count;
+        }
+
+        async loadCategories() {
+          try {
+            const response = await fetch(
+              "https://fakestoreapi.com/products/categories"
+            );
+            const categories = await response.json();
+            this.renderCategories(categories);
+          } catch (error) {
+            console.error("Error loading categories:", error);
+          }
+        }
+
+        renderCategories(categories) {
+          const grid = document.getElementById("categories-grid");
+          const categoryIcons = {
+            "men's clothing": "fas fa-tshirt",
+            "women's clothing": "fas fa-female",
+            jewelery: "fas fa-gem",
+            electronics: "fas fa-laptop",
+          };
+
+          grid.innerHTML = categories
+            .map(
+              (category) => `
+                    <a href="products.html?category=${encodeURIComponent(
+                      category
+                    )}" class="group">
+                        <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition duration-300 p-8 text-center card-hover">
+                            <i class="${
+                              categoryIcons[category] || "fas fa-shopping-bag"
+                            } text-4xl text-gray-600 mb-4 group-hover:scale-110 transition duration-300"></i>
+                            <h3 class="text-lg font-semibold capitalize">${category}</h3>
+                        </div>
+                    </a>
+                `
+            )
+            .join("");
+        }
+
+        async loadFeaturedProducts() {
+          try {
+            const response = await fetch(
+              "https://fakestoreapi.com/products?limit=4"
+            );
+            const products = await response.json();
+            this.renderFeaturedProducts(products);
+          } catch (error) {
+            console.error("Error loading featured products:", error);
+          }
+        }
+
+        renderFeaturedProducts(products) {
+          const grid = document.getElementById("featured-products");
+
+          grid.innerHTML = products
+            .map(
+              (product) => `
+                    <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition duration-300 overflow-hidden card-hover">
+                        <div class="aspect-w-1 aspect-h-1 p-4">
+                            <img src="${product.image}" alt="${
+                product.title
+              }" class="w-full h-48 object-contain">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-2 line-clamp-2">${
+                              product.title
+                            }</h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-yellow-500">
+                                    ${this.generateStars(product.rating.rate)}
+                                </div>
+                                <span class="text-gray-600 text-sm ml-2">(${
+                                  product.rating.count
+                                })</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-gray-800">$${
+                                  product.price
+                                }</span>
+                                <a href="products.html" class="bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `
+            )
+            .join("");
+        }
+
+        generateStars(rating) {
+          const fullStars = Math.floor(rating);
+          const hasHalfStar = rating % 1 !== 0;
+          const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+          let stars = "";
+          for (let i = 0; i < fullStars; i++) {
+            stars += '<i class="fas fa-star"></i>';
+          }
+          if (hasHalfStar) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+          }
+          for (let i = 0; i < emptyStars; i++) {
+            stars += '<i class="far fa-star"></i>';
+          }
+          return stars;
+        }
+      }
+
+      // Initialize home page
+      document.addEventListener("DOMContentLoaded", () => {
+        new HomePage();
+      });
+    </script>
+  </body>
+</html>

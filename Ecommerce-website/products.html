@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products - ShopZone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#f8fafc",
+                100: "#f1f5f9",
+                200: "#e2e8f0",
+                300: "#cbd5e1",
+                400: "#94a3b8",
+                500: "#64748b",
+                600: "#475569",
+                700: "#334155",
+                800: "#1e293b",
+                900: "#0f172a",
+              },
+              secondary: {
+                50: "#fafaf9",
+                100: "#f5f5f4",
+                200: "#e7e5e4",
+                300: "#d6d3d1",
+                400: "#a8a29e",
+                500: "#78716c",
+                600: "#57534e",
+                700: "#44403c",
+                800: "#292524",
+                900: "#1c1917",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-primary-800 text-white sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-3">
+          <div class="flex items-center space-x-8">
+            <a href="index.html" class="text-2xl font-bold">ShopZone</a>
+            <nav class="hidden md:flex space-x-6">
+              <a href="index.html" class="hover:text-gray-300 transition"
+                >Home</a
+              >
+              <a
+                href="products.html"
+                class="hover:text-gray-300 transition text-gray-300"
+                >Products</a
+              >
+            </nav>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div class="hidden md:block">
+              <div class="relative">
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Search products..."
+                  class="bg-white text-black px-4 py-2 pr-10 rounded-md w-64 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+                <i
+                  class="fas fa-search absolute right-3 top-3 text-gray-400"
+                ></i>
+              </div>
+            </div>
+            <div class="relative">
+              <a
+                href="cart.html"
+                class="flex items-center space-x-2 hover:text-gray-300 transition"
+              >
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span class="hidden md:block">Cart</span>
+                <span
+                  id="cart-count"
+                  class="bg-red-500 text-white text-xs rounded-full px-2 py-1 absolute -top-2 -right-2"
+                  >0</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Filters Sidebar -->
+        <aside class="lg:w-1/4">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold mb-4">Filters</h3>
+
+            <!-- Category Filter -->
+            <div class="mb-6">
+              <h4 class="font-medium mb-2">Category</h4>
+              <select
+                id="category-filter"
+                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+              >
+                <option value="">All Categories</option>
+              </select>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="mb-6">
+              <h4 class="font-medium mb-2">Price Range</h4>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <input
+                    type="range"
+                    id="price-range"
+                    min="0"
+                    max="1000"
+                    value="1000"
+                    class="w-full"
+                  />
+                </div>
+                <div
+                  class="flex items-center justify-between text-sm text-gray-600"
+                >
+                  <span>$0</span>
+                  <span id="price-display">$1000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sort By -->
+            <div class="mb-6">
+              <h4 class="font-medium mb-2">Sort By</h4>
+              <select
+                id="sort-filter"
+                class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+              >
+                <option value="default">Default</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Rating</option>
+              </select>
+            </div>
+
+            <button
+              id="clear-filters"
+              class="w-full bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md transition"
+            >
+              Clear Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <main class="lg:w-3/4">
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-bold">All Products</h1>
+            <div id="loading" class="hidden">
+              <i class="fas fa-spinner fa-spin text-gray-600 text-xl"></i>
+            </div>
+          </div>
+
+          <div
+            id="products-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <!-- Products will be loaded here -->
+          </div>
+
+          <div id="no-products" class="hidden text-center py-12">
+            <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+            <p class="text-gray-600">
+              No products found matching your criteria.
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div
+      id="product-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto"
+      >
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <h2 id="modal-title" class="text-2xl font-bold"></h2>
+            <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <img
+                id="modal-image"
+                class="w-full h-64 object-contain rounded-lg"
+                alt=""
+              />
+            </div>
+            <div>
+              <div class="flex items-center mb-2">
+                <div
+                  id="modal-rating"
+                  class="flex items-center text-yellow-500 mr-2"
+                ></div>
+                <span
+                  id="modal-rating-count"
+                  class="text-gray-600 text-sm"
+                ></span>
+              </div>
+              <p
+                id="modal-price"
+                class="text-2xl font-bold text-gray-800 mb-4"
+              ></p>
+              <p id="modal-description" class="text-gray-700 mb-6"></p>
+              <button
+                id="modal-add-to-cart"
+                class="w-full bg-gray-700 hover:bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Products page JavaScript functionality
+      class ProductsPage {
+        constructor() {
+          this.allProducts = [];
+          this.filteredProducts = [];
+          this.categories = [];
+          this.init();
+        }
+
+        init() {
+          this.updateCartCount();
+          this.loadCategories();
+          this.loadProducts();
+          this.setupEventListeners();
+          this.checkUrlParams();
+        }
+
+        updateCartCount() {
+          const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+          const count = cart.reduce((total, item) => total + item.quantity, 0);
+          document.getElementById("cart-count").textContent = count;
+        }
+
+        async loadCategories() {
+          try {
+            const response = await fetch(
+              "https://fakestoreapi.com/products/categories"
+            );
+            this.categories = await response.json();
+            this.renderCategoryFilter();
+          } catch (error) {
+            console.error("Error loading categories:", error);
+          }
+        }
+
+        renderCategoryFilter() {
+          const categoryFilter = document.getElementById("category-filter");
+          categoryFilter.innerHTML =
+            '<option value="">All Categories</option>' +
+            this.categories
+              .map(
+                (category) =>
+                  `<option value="${category}">${
+                    category.charAt(0).toUpperCase() + category.slice(1)
+                  }</option>`
+              )
+              .join("");
+        }
+
+        async loadProducts() {
+          this.showLoading(true);
+          try {
+            const response = await fetch("https://fakestoreapi.com/products");
+            this.allProducts = await response.json();
+            this.filteredProducts = [...this.allProducts];
+            this.renderProducts();
+          } catch (error) {
+            console.error("Error loading products:", error);
+          } finally {
+            this.showLoading(false);
+          }
+        }
+
+        setupEventListeners() {
+          // Search functionality
+          document
+            .getElementById("search-input")
+            .addEventListener("input", (e) => {
+              this.filterProducts();
+            });
+
+          // Filter event listeners
+          document
+            .getElementById("category-filter")
+            .addEventListener("change", () => {
+              this.filterProducts();
+            });
+
+          document
+            .getElementById("price-range")
+            .addEventListener("input", (e) => {
+              document.getElementById(
+                "price-display"
+              ).textContent = `$${e.target.value}`;
+              this.filterProducts();
+            });
+
+          document
+            .getElementById("sort-filter")
+            .addEventListener("change", () => {
+              this.filterProducts();
+            });
+
+          document
+            .getElementById("clear-filters")
+            .addEventListener("click", () => {
+              this.clearFilters();
+            });
+
+          // Modal event listeners
+          document
+            .getElementById("close-modal")
+            .addEventListener("click", () => {
+              this.closeModal();
+            });
+
+          document
+            .getElementById("product-modal")
+            .addEventListener("click", (e) => {
+              if (e.target.id === "product-modal") {
+                this.closeModal();
+              }
+            });
+        }
+
+        checkUrlParams() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const category = urlParams.get("category");
+          if (category) {
+            document.getElementById("category-filter").value = category;
+            this.filterProducts();
+          }
+        }
+
+        filterProducts() {
+          const searchTerm = document
+            .getElementById("search-input")
+            .value.toLowerCase();
+          const category = document.getElementById("category-filter").value;
+          const maxPrice = parseFloat(
+            document.getElementById("price-range").value
+          );
+          const sortBy = document.getElementById("sort-filter").value;
+
+          this.filteredProducts = this.allProducts.filter((product) => {
+            const matchesSearch =
+              product.title.toLowerCase().includes(searchTerm) ||
+              product.description.toLowerCase().includes(searchTerm);
+            const matchesCategory = !category || product.category === category;
+            const matchesPrice = product.price <= maxPrice;
+
+            return matchesSearch && matchesCategory && matchesPrice;
+          });
+
+          // Sort products
+          this.sortProducts(sortBy);
+          this.renderProducts();
+        }
+
+        sortProducts(sortBy) {
+          switch (sortBy) {
+            case "price-low":
+              this.filteredProducts.sort((a, b) => a.price - b.price);
+              break;
+            case "price-high":
+              this.filteredProducts.sort((a, b) => b.price - a.price);
+              break;
+            case "rating":
+              this.filteredProducts.sort(
+                (a, b) => b.rating.rate - a.rating.rate
+              );
+              break;
+            default:
+              // Default sorting by id
+              this.filteredProducts.sort((a, b) => a.id - b.id);
+          }
+        }
+
+        clearFilters() {
+          document.getElementById("search-input").value = "";
+          document.getElementById("category-filter").value = "";
+          document.getElementById("price-range").value = "1000";
+          document.getElementById("price-display").textContent = "$1000";
+          document.getElementById("sort-filter").value = "default";
+          this.filterProducts();
+        }
+
+        renderProducts() {
+          const grid = document.getElementById("products-grid");
+          const noProducts = document.getElementById("no-products");
+
+          if (this.filteredProducts.length === 0) {
+            grid.innerHTML = "";
+            noProducts.classList.remove("hidden");
+            return;
+          }
+
+          noProducts.classList.add("hidden");
+          grid.innerHTML = this.filteredProducts
+            .map(
+              (product) => `
+                    <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition duration-300 overflow-hidden cursor-pointer card-hover" onclick="productsPage.openModal(${
+                      product.id
+                    })">
+                        <div class="aspect-w-1 aspect-h-1 p-4">
+                            <img src="${product.image}" alt="${
+                product.title
+              }" class="w-full h-48 object-contain">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-2 line-clamp-2">${
+                              product.title
+                            }</h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-yellow-500">
+                                    ${this.generateStars(product.rating.rate)}
+                                </div>
+                                <span class="text-gray-600 text-sm ml-2">(${
+                                  product.rating.count
+                                })</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-gray-800">$${
+                                  product.price
+                                }</span>
+                                <button onclick="event.stopPropagation(); productsPage.addToCart(${
+                                  product.id
+                                })" class="bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `
+            )
+            .join("");
+        }
+
+        openModal(productId) {
+          const product = this.allProducts.find((p) => p.id === productId);
+          if (!product) return;
+
+          document.getElementById("modal-title").textContent = product.title;
+          document.getElementById("modal-image").src = product.image;
+          document.getElementById("modal-rating").innerHTML =
+            this.generateStars(product.rating.rate);
+          document.getElementById(
+            "modal-rating-count"
+          ).textContent = `(${product.rating.count} reviews)`;
+          document.getElementById(
+            "modal-price"
+          ).textContent = `$${product.price}`;
+          document.getElementById("modal-description").textContent =
+            product.description;
+
+          document.getElementById("modal-add-to-cart").onclick = () => {
+            this.addToCart(productId);
+          };
+
+          document.getElementById("product-modal").classList.remove("hidden");
+          document.getElementById("product-modal").classList.add("flex");
+        }
+
+        closeModal() {
+          document.getElementById("product-modal").classList.add("hidden");
+          document.getElementById("product-modal").classList.remove("flex");
+        }
+
+        addToCart(productId) {
+          const product = this.allProducts.find((p) => p.id === productId);
+          if (!product) return;
+
+          let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+          const existingItem = cart.find((item) => item.id === productId);
+
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cart.push({
+              id: product.id,
+              title: product.title,
+              price: product.price,
+              image: product.image,
+              quantity: 1,
+            });
+          }
+
+          localStorage.setItem("cart", JSON.stringify(cart));
+          this.updateCartCount();
+
+          // Show success message
+          this.showToast("Product added to cart!");
+        }
+
+        showToast(message) {
+          // Create toast element
+          const toast = document.createElement("div");
+          toast.className =
+            "fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-y-full transition-transform duration-300";
+          toast.textContent = message;
+          document.body.appendChild(toast);
+
+          // Show toast
+          setTimeout(() => {
+            toast.classList.remove("translate-y-full");
+          }, 100);
+
+          // Hide and remove toast
+          setTimeout(() => {
+            toast.classList.add("translate-y-full");
+            setTimeout(() => {
+              document.body.removeChild(toast);
+            }, 300);
+          }, 3000);
+        }
+
+        showLoading(show) {
+          const loading = document.getElementById("loading");
+          if (show) {
+            loading.classList.remove("hidden");
+          } else {
+            loading.classList.add("hidden");
+          }
+        }
+
+        generateStars(rating) {
+          const fullStars = Math.floor(rating);
+          const hasHalfStar = rating % 1 !== 0;
+          const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+          let stars = "";
+          for (let i = 0; i < fullStars; i++) {
+            stars += '<i class="fas fa-star"></i>';
+          }
+          if (hasHalfStar) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+          }
+          for (let i = 0; i < emptyStars; i++) {
+            stars += '<i class="far fa-star"></i>';
+          }
+          return stars;
+        }
+      }
+
+      // Initialize products page
+      let productsPage;
+      document.addEventListener("DOMContentLoaded", () => {
+        productsPage = new ProductsPage();
+      });
+    </script>
+  </body>
+</html>
